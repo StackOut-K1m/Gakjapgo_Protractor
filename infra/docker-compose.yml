@@ -81,7 +81,7 @@ services:
       - DOMAIN_OR_PUBLIC_IP=i15c106.p.ssafy.io      # ← 배포 도메인/IP로 교체
       - HTTPS_PORT=443
       - FORCE_PLAIN_HTTP=false                       # wss 토큰 네이티브 발급 (nginx TLS 종단)
-      - KMS_EXTERNAL_ADDRESS=3.35.18.185             # ← 호스트 공인 IP로 교체 (ICE 광고)
+      - KMS_EXTERNAL_ADDRESS=203.0.113.10             # ← 호스트 공인 IP로 교체 (ICE 광고)
     volumes:
       - ./openvidu/BaseRtpEndpoint.conf.ini:/etc/kurento/modules/kurento/BaseRtpEndpoint.conf.ini:ro
       - ./openvidu/kms.sh:/kms.sh:ro

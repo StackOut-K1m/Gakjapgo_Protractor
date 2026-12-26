@@ -1,6 +1,6 @@
 # infra — 각잡고(Protractor) 인프라 구성 (재현용)
 
-서버 `~/app` 의 실제 인프라 구성 파일을 **시크릿 정제**해 옮긴 것. 이 폴더 + 시크릿 실제 값 + 배포 절차로 서비스를 재현할 수 있다.
+서버 `~/app` 의 인프라 구성 파일을 공개용으로 정제한 기록입니다. 원본 운영 데이터·인증정보·인증서는 포함하지 않으며, 아래 절차는 당시 배포 구성을 설명하기 위한 참고 자료입니다.
 
 ## 구성 파일
 | 파일 | 설명 |
@@ -20,9 +20,9 @@
 | `ARCHITECTURE.md` | 아키텍처(요청/데이터 흐름, 정정본) |
 
 ## ⚠️ 이 폴더에 **없는 것** (별도 필요)
-- **실제 시크릿 값**: `.env`, `backend-secrets*.env`, `scripts/backup-prod.sh`의 `ROOT_PW` 는 각자 채워야 함(커밋 금지). 값은 개인 관리처(운영자) 참조.
+- **실제 시크릿 값**: `.env`, `backend-secrets*.env`, `scripts/backup-prod.sh`의 `ROOT_PW` 는 각자 채워야 함(커밋 금지). 새 배포 환경에서 별도로 발급·설정해야 합니다.
 - **Jenkins 크레덴셜/플러그인**: 잡 설정(config.xml)은 포함되나, GitLab 토큰 크레덴셜(`gitlab-https`)은 암호화·이식 불가라 **재등록 필요**. `jenkins/README.md` 참조.
-- **DB 스키마/데이터**: `exec/protractor_prod_dump.sql`(정제 시드) 참조. `schema.sql` 은 빈 파일.
+- **DB 스키마/데이터**: 원본 운영 DB 덤프 및 시드 데이터는 이 공개본에 포함하지 않습니다. 공개 스키마와 변경 SQL은 [schema.sql](../backend/src/main/resources/schema.sql) 및 [migrations](../backend/db/migrations/)에 있습니다. 당시에 운영하던 DB와 일치하는지는 별도 검증 필요.
 - **TLS 인증서**: 호스트 `/etc/letsencrypt`(certbot 발급). compose 가 ro 마운트만.
 
 ## 재현 절차 (요약)
@@ -51,7 +51,7 @@ docker compose up -d backend frontend                  # 테스트
 # 운영(모니터링 포함):
 docker compose -f docker-compose.yml -f docker-compose.datadog.yml up -d backend-prod frontend-prod
 
-# 6) DB 스키마/시드 import
+# 6) DB 스키마/시드 import (기존 내부 덤프가 필요한 역사적 절차; 공개본에서는 생략)
 docker exec -i protractor-mysql sh -c 'mysql -uroot -p<root_pw> protractor_prod' < ../exec/protractor_prod_dump.sql
 ```
 > 앱 이미지(`protractor-backend`/`frontend`)는 각 레포 `Dockerfile` 로 빌드하거나 Jenkins 파이프라인으로 생성. 상세 환경변수·외부서비스는 `../exec/` 참조.

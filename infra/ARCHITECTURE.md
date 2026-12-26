@@ -3,7 +3,7 @@
 웹캠 기반 온라인 스터디룸. 요청/데이터 흐름 중심 설명. (기존 `아키텍처_설명서.docx`의 오류 정정본)
 
 ## 인프라 개요
-- **AWS Lightsail** 단일 호스트(공인 IP `3.35.18.185`)에서 Docker Compose로 인프라+앱을 구동.
+- **AWS Lightsail** 단일 호스트(공인 IP `203.0.113.10`)에서 Docker Compose로 인프라+앱을 구동.
 - 엣지 **nginx**가 443 TLS를 종단하고 내부 서비스로 프록시. 전 컨테이너는 `protractor-net`.
 - **운영/테스트 2환경 병행**: 운영 `gakjapgo.site`(backend-prod/frontend-prod, DB `protractor_prod`, Redis idx 1) / 테스트 `i15c106.p.ssafy.io`(backend/frontend, DB `protractor`, idx 0). nginx·mysql·redis·openvidu·jenkins는 **공유**.
 

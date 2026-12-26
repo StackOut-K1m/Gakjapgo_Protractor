@@ -53,8 +53,8 @@ BK=&quot;protractor-backend:${VERSION}&quot;
 FE=&quot;protractor-frontend:${VERSION}&quot;
 
 # 프론트 RUM (브라우저 노출용 공개 토큰)
-RUM_APP_ID=3ef01d23-62f5-4dfc-90a5-a5372c318b93
-RUM_CLIENT_TOKEN=pub5ab2bc6be03310368795b538a6dd1bc2
+RUM_APP_ID=your-rum-app-id
+RUM_CLIENT_TOKEN=your-rum-client-token
 RUM_SITE=ap1.datadoghq.com
 
 # 빌드 (backend: Dockerfile에 java agent 포함 / frontend: RUM 주입)
